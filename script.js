@@ -105,7 +105,7 @@
   const emailLink = $("#email-link");
   if (copyEmailBtn) {
     copyEmailBtn.addEventListener("click", async function () {
-      const email = emailLink ? emailLink.textContent.trim() : EMAIL;
+      const email = emailLink?.href?.replace(/^mailto:/i, "") || EMAIL;
       const done = () => {
         copyEmailBtn.textContent = "Copiado!";
         copyEmailBtn.classList.add("is-copied");
